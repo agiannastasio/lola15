@@ -7,6 +7,16 @@ const request = (action, fields) => callApi(token, action, fields);
 const rsvpForm = $('rsvp-form');
 let countdownTimer;
 
+// Navegadores sin animaciones por scroll: mismo movimiento con JavaScript.
+if (!CSS.supports('animation-timeline: scroll()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const picture = document.querySelector('.picture');
+  addEventListener('scroll', () => {
+    const height = picture.parentElement.offsetHeight;
+    const progress = Math.min(1, Math.max(0, scrollY / height));
+    picture.style.transform = `translateY(${progress * (height - picture.offsetHeight)}px)`;
+  }, { passive: true });
+}
+
 // Las figuras quedan descargadas y decodificadas para la animación.
 const dressImages = ['black', 'blue', 'burgundy'].map(color => {
   const image = new Image();

@@ -1,51 +1,62 @@
-/* Todo queda con los estilos del navegador. Solo la portada (.hero) tiene CSS. */
-[hidden] { display: none !important; }
-img { max-width: 100%; height: auto; }
-/* Zona táctil mínima (WCAG 2.5.8), sin cambio visual. */
-nav a, section a, footer a { display: inline-block; }
-nav a, section a, footer a, summary { padding-block: .4rem; }
-.skip { position: absolute; z-index: 1; padding: .5rem; background: Canvas; transform: translateY(-200%); }
-.skip:focus { transform: none; }
-
-/* Móvil: la isla ocupa todo el ancho y la figura, todo el alto que queda. */
-.hero {
-  --ground: 60vw;
-  --figure: calc(98.5svh - var(--ground));
-  position: relative;
-  height: 100svh;
-  margin: -.5rem -.5rem 1rem;
-  overflow: hidden;
+:root {
+  --ink: #212226;
+  --cream: #f6ece0;
+  color-scheme: light;
   font-family: Fraunces, Georgia, serif;
   font-variation-settings: 'SOFT' 100;
-  color: #212226;
-  background: #f6ece0;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--cream);
+  accent-color: var(--ink);
 }
-.hero > * { position: absolute; margin: 0; }
-.figure { bottom: calc(var(--ground) - 1vw); left: calc(27vw - var(--figure) * .36); height: var(--figure); width: auto; max-width: none; }
-.island { bottom: 0; left: -14vw; width: 128vw; max-width: none; }
-#event-title { right: 4vw; bottom: calc(var(--ground) + var(--figure) * .2); line-height: .86; font-weight: 650; letter-spacing: -.02em; font-variation-settings: 'SOFT' 100, 'opsz' 30; }
-#event-title span { display: block; white-space: nowrap; }
-#title-lead { font-size: 8.6vw; font-weight: 450; letter-spacing: -.01em; }
-#title-name { margin-top: 1.4vw; font-size: 23vw; }
-.ground { left: 0; right: 0; bottom: 25vw; display: grid; justify-items: center; gap: 1vw; color: #f6ece0; text-align: center; }
-.ground p { margin: 0; font-size: 8vw; }
-.countdown { display: flex; gap: 5vw; }
-.countdown span { display: block; font-size: 11.5vw; line-height: 1; font-weight: 650; font-variant-numeric: tabular-nums; }
-.countdown small { font-size: max(.75rem, 3.6vw); }
-.cta { padding: .5rem; font-size: max(1.05rem, 5vw); font-style: italic; color: inherit; text-underline-offset: .2em; text-decoration-thickness: .06em; }
+body { margin: 0; }
+main { padding: 0 1.25rem 3rem; }
+#invitation > :not(.hero), .access { max-width: 36rem; margin-inline: auto; }
+[hidden] { display: none !important; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.1; font-weight: 650; letter-spacing: -.01em; }
+h2 { margin: 3.5rem 0 1rem; font-size: 2rem; }
+a { color: inherit; text-underline-offset: .2em; }
+nav a, section a, footer a { display: inline-block; margin-right: .75rem; }
+nav a, section a, footer a, summary { padding-block: .4rem; }
 
-/* Pantallas apaisadas: la misma escena, medida según el alto. */
-@media (min-aspect-ratio: 4/5) {
-  .hero { --ground: 43svh; --figure: 56svh; }
-  .figure { bottom: 42.5svh; left: calc(50vw - 11svh - var(--figure) * .36); }
-  .island { left: calc(50vw - 47svh); width: 94svh; }
-  #event-title { right: auto; left: calc(50vw + 3svh); bottom: 65svh; }
-  #title-lead { font-size: 5svh; }
-  #title-name { margin: 1svh 0 0 2svh; font-size: 15svh; }
-  .ground { bottom: 19.5svh; gap: .5svh; }
-  .ground p { font-size: 5svh; }
-  .countdown { gap: 5svh; }
-  .countdown span { font-size: 8svh; }
-  .countdown small { font-size: max(.75rem, 2.2svh); }
-  .cta { font-size: max(1.05rem, 3svh); }
+/* Formularios: mismos colores y letra que la portada. */
+input, textarea, button { font: inherit; color: inherit; }
+form label, legend { font-weight: 650; }
+fieldset { margin: 0 0 1rem; padding: 0; border: 0; }
+label:has([type=radio], [type=checkbox]) { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; font-weight: 400; }
+[type=radio], [type=checkbox] { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; }
+input:not([type=radio], [type=checkbox], [type=file]), textarea {
+  display: block; box-sizing: border-box; width: 100%; margin: .3rem 0 1rem; padding: .6rem 0;
+  border: 0; border-bottom: .1rem solid; border-radius: 0; background: none;
+}
+[type=file] { display: block; max-width: 100%; margin-block: .5rem; }
+button, ::file-selector-button { padding: .65rem 1.2rem; border: 0; border-radius: 10rem; font: inherit; font-weight: 650; color: var(--cream); background: var(--ink); cursor: pointer; }
+
+.skip { position: absolute; z-index: 1; padding: .5rem; background: var(--cream); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* Portada: se ve el 60 % superior de la foto. Al bajar, la foto sube más rápido que la página
+   y termina de pasar justo cuando la sección siguiente llega arriba. */
+.hero { height: 100svh; margin: 0 -1.25rem 2rem; overflow: clip; }
+.picture { --tall: calc(100svh / .6); --rest: calc(100svh - var(--tall)); position: relative; height: var(--tall); }
+.figure { position: absolute; top: 0; left: calc(50% - var(--tall) * .36); height: 100%; width: auto; max-width: none; }
+.copy { position: absolute; inset: 42svh 0 auto; display: grid; justify-items: center; color: var(--cream); text-align: center; }
+.copy p { margin: 0; font-size: 4svh; }
+#event-title { margin: 0 0 4svh; line-height: .8; font-variation-settings: 'SOFT' 100, 'opsz' 30; }
+#event-title span { display: block; white-space: nowrap; }
+#title-lead { font-size: min(4.4svh, 11vw); font-weight: 450; }
+#title-name { margin-top: 1svh; font-size: min(17svh, 42vw); letter-spacing: -.03em; }
+.countdown { display: flex; gap: 2.6svh; line-height: 1.2; }
+.countdown span { display: block; font-size: 5.6svh; line-height: 1; font-weight: 650; font-variant-numeric: tabular-nums; }
+.countdown small { font-size: max(.75rem, 1.7svh); }
+.cta { margin-top: 5svh; padding: .5rem; font-size: max(1.05rem, 2.6svh); line-height: 1.2; font-style: italic; text-decoration-thickness: .06em; }
+
+@keyframes rise { to { transform: translateY(var(--rest)); } }
+@supports (animation-timeline: scroll()) {
+  .picture { animation: rise linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: auto; }
+  .picture { animation: none; }
 }

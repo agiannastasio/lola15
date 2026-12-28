@@ -7,6 +7,14 @@ const request = (action, fields) => callApi(token, action, fields);
 const rsvpForm = $('rsvp-form');
 let countdownTimer;
 
+// Las figuras quedan descargadas y decodificadas para la animación.
+const dressImages = ['black', 'blue', 'burgundy'].map(color => {
+  const image = new Image();
+  image.src = `assets/${color}-dress.webp`;
+  image.decode().catch(() => {});
+  return image;
+});
+
 function element(tag, text) {
   const item = document.createElement(tag);
   if (text !== undefined) item.textContent = text;
@@ -65,7 +73,10 @@ function renderCountdown(date) {
 function renderEvent(event, name) {
   const title = event.eventTitle || 'Invitación de cumpleaños';
   document.title = title;
-  $('event-title').textContent = title;
+  // La última palabra del título va en grande, como en el afiche.
+  const split = title.lastIndexOf(' ') + 1;
+  $('title-lead').textContent = title.slice(0, split).trim();
+  $('title-name').textContent = title.slice(split);
   $('closing-title').textContent = title;
   $('greeting').textContent = `¡Hola, ${name}!`;
   $('intro').textContent = event.intro;

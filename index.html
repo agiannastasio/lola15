@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="js/app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script type="module" src="js/app.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -23,18 +23,18 @@
 
     <div id="invitation" hidden>
       <header class="hero">
-        <div class="stage">
-          <img class="figure" src="assets/black-dress.webp" width="1086" height="1448" alt="Lola, de pie, con vestido negro y campera de cuero">
-          <img class="island" src="assets/island.webp" width="1000" height="720" alt="">
-          <h1 id="event-title"><span id="title-lead"></span> <span id="title-name"></span></h1>
+        <img class="figure" src="assets/black-dress.webp" width="1086" height="1448" alt="Lola, de pie, con vestido negro y campera de cuero">
+        <img class="island" src="assets/island.webp" width="1000" height="720" alt="">
+        <h1 id="event-title"><span id="title-lead"></span> <span id="title-name"></span></h1>
+        <div class="ground">
           <div id="countdown" class="countdown" role="group" aria-label="Cuenta regresiva">
             <div><span id="days">0</span> <small>días</small></div>
             <div><span id="hours">0</span> <small>horas</small></div>
             <div><span id="minutes">0</span> <small>minutos</small></div>
           </div>
-          <p id="countdown-ended" class="countdown" hidden>¡Llegó el gran día!</p>
+          <p id="countdown-ended" hidden>¡Llegó el gran día!</p>
+          <a class="cta" href="#confirmar">Confirmá asistencia</a>
         </div>
-        <a class="cta" href="#confirmar"><em>Confirmá asistencia</em> <span class="cta-arrow" aria-hidden="true">↓</span></a>
       </header>
 
       <p id="greeting" class="greeting"></p>

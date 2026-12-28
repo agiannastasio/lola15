@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Invitación</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <main id="contenido" tabindex="-1">
+    <div class="access" id="access">
+      <h1>Invitación</h1>
+      <p role="status" id="access-status">Cargando tu invitación…</p>
+      <button type="button" id="retry" hidden>Volver a intentar</button>
+    </div>
+
+    <div id="invitation" hidden>
+      <header class="hero">
+        <div class="hero-copy">
+          <p id="greeting" class="greeting"></p>
+          <h1 id="event-title"></h1>
+          <p id="intro"></p>
+          <a class="button" href="#confirmar">Confirmar asistencia</a>
+        </div>
+        <figure id="cover" class="cover" hidden>
+          <img alt="" id="cover-image" fetchpriority="high">
+        </figure>
+      </header>
+
+      <nav class="section-nav" aria-label="Secciones de la invitación">
+        <a href="#evento">Evento</a>
+        <a href="#confirmar">Asistencia</a>
+        <a href="#canciones">Canciones</a>
+        <a href="#detalles">Detalles</a>
+        <a href="#regalos">Regalos</a>
+        <a href="#muro">Mensajes</a>
+        <a href="#album">Fotos</a>
+      </nav>
+
+      <div class="sections">
+        <section id="evento" aria-labelledby="event-heading">
+          <h2 id="event-heading">Cuándo y dónde</h2>
+          <p class="event-date"><time id="event-date"></time></p>
+          <div id="venue" hidden>
+            <p id="venue-name"></p>
+            <p id="venue-address"></p>
+            <a id="map" hidden>Ver ubicación</a>
+          </div>
+          <a id="calendar" target="_blank" rel="noopener noreferrer">Agendar en Google Calendar</a>
+          <div id="countdown" class="countdown" aria-label="Cuenta regresiva">
+            <div><span id="days">0</span> <small>días</small></div>
+            <div><span id="hours">0</span> <small>horas</small></div>
+            <div><span id="minutes">0</span> <small>minutos</small></div>
+          </div>
+          <p id="countdown-ended" hidden>La fecha del evento ya llegó.</p>
+        </section>
+
+        <section id="confirmar" aria-labelledby="rsvp-heading">
+          <h2 id="rsvp-heading">¿Venís?</h2>
+          <form id="rsvp-form">
+            <fieldset>
+              <legend>Tu asistencia</legend>
+              <label class="choice"><input type="radio" name="attendance" value="yes" required> Sí, voy</label>
+              <label class="choice"><input type="radio" name="attendance" value="no"> No puedo ir</label>
+            </fieldset>
+            <div id="rsvp-details" hidden>
+              <label for="dietary">Restricciones alimentarias <span class="optional">(opcional)</span></label>
+              <textarea id="dietary" name="dietary" rows="2" maxlength="240" aria-describedby="dietary-help"></textarea>
+              <p class="help" id="dietary-help">Solo las verá la organización.</p>
+              <label class="choice"><input id="share-name" name="shareName" type="checkbox"> Mostrar mi nombre en la lista de confirmados</label>
+            </div>
+            <button type="submit">Guardar respuesta</button>
+            <p role="status" class="form-status"></p>
+          </form>
+          <div class="attendees">
+            <h3>Personas confirmadas</h3>
+            <p id="attendee-total"></p>
+            <ul id="attendee-names"></ul>
+          </div>
+        </section>
+
+        <section id="canciones" aria-labelledby="songs-heading">
+          <h2 id="songs-heading">Sugerí una canción</h2>
+          <form id="song-form">
+            <label for="song-title">Título</label>
+            <input id="song-title" name="title" required maxlength="100">
+            <label for="song-artist">Artista <span class="optional">(opcional)</span></label>
+            <input id="song-artist" name="artist" maxlength="100">
+            <button type="submit">Enviar canción</button>
+            <p role="status" class="form-status"></p>
+          </form>
+          <div id="song-history" hidden>
+            <h3>Tus sugerencias</h3>
+            <ul id="song-list"></ul>
+          </div>
+        </section>
+
+        <section id="detalles" aria-labelledby="details-heading">
+          <h2 id="details-heading">Detalles de la fiesta</h2>
+          <p>Texto de ejemplo: lo que conviene saber antes de venir.</p>
+          <details>
+            <summary>Código de vestimenta</summary>
+            <p>Texto de ejemplo: elegante. Acá va la orientación para elegir qué ponerse.</p>
+          </details>
+          <details>
+            <summary>Consejos y notas</summary>
+            <p>Texto de ejemplo: horarios, estacionamiento y otros datos útiles.</p>
+          </details>
+        </section>
+
+        <section id="regalos" aria-labelledby="gifts-heading">
+          <h2 id="gifts-heading">Regalos</h2>
+          <p>Texto de ejemplo: tu compañía es lo más importante.</p>
+          <details>
+            <summary>Ver opciones de regalo</summary>
+            <p>Texto de ejemplo: acá van las opciones de regalo.</p>
+          </details>
+        </section>
+
+        <section id="muro" aria-labelledby="wall-heading">
+          <h2 id="wall-heading">Muro de mensajes</h2>
+          <form id="wall-form">
+            <label for="message">Tu mensaje</label>
+            <textarea id="message" name="message" required rows="3" maxlength="500" aria-describedby="wall-help"></textarea>
+            <p class="help" id="wall-help">Tu mensaje y tu nombre serán visibles para las personas invitadas.</p>
+            <button type="submit">Publicar mensaje</button>
+            <p role="status" class="form-status"></p>
+          </form>
+          <p id="wall-empty">Todavía no hay mensajes.</p>
+          <ul id="wall-list" class="wall-list"></ul>
+        </section>
+
+        <section id="album" aria-labelledby="album-heading">
+          <h2 id="album-heading">Álbum compartido</h2>
+          <form id="photo-form">
+            <label for="photo">Elegí una foto</label>
+            <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="photo-help">
+            <p class="help" id="photo-help">JPG, PNG o WebP de hasta 20 MB. La foto y tu nombre serán visibles para las personas invitadas.</p>
+            <label for="description">Descripción de la foto</label>
+            <input id="description" name="description" required maxlength="150" aria-describedby="description-help">
+            <p class="help" id="description-help">Contá qué se ve para quienes no puedan verla.</p>
+            <button type="submit">Compartir foto</button>
+            <p role="status" class="form-status"></p>
+          </form>
+          <p id="photo-empty">Todavía no hay fotos.</p>
+          <ul id="photo-list" class="photo-list"></ul>
+        </section>
+      </div>
+
+      <footer class="closing">
+        <p id="closing-title"></p>
+        <a href="#confirmar">Confirmar asistencia</a>
+        <a href="#canciones">Sugerir canción</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

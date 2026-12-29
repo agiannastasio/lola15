@@ -6,24 +6,10 @@ const token = invitationToken();
 const request = (action, fields) => callApi(token, action, fields);
 const rsvpForm = $('rsvp-form');
 let countdownTimer;
-
-// Navegadores sin animaciones por scroll: mismo movimiento con JavaScript.
-if (!CSS.supports('animation-timeline: scroll()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const picture = document.querySelector('.picture');
-  addEventListener('scroll', () => {
-    const height = picture.parentElement.offsetHeight;
-    const progress = Math.min(1, Math.max(0, scrollY / height));
-    picture.style.transform = `translateY(${progress * (height - picture.offsetHeight)}px)`;
-  }, { passive: true });
-}
-
-// Las figuras quedan descargadas y decodificadas para la animación.
-const dressImages = ['black', 'blue', 'burgundy'].map(color => {
-  const image = new Image();
-  image.src = `assets/${color}-dress.webp`;
-  image.decode().catch(() => {});
-  return image;
-});
+const music = $('music');
+const musicToggle = $('music-toggle');
+const defaultCover = $('cover-image').getAttribute('src');
+const defaultCoverAlt = $('cover-image').alt;
 
 function element(tag, text) {
   const item = document.createElement(tag);
@@ -40,12 +26,11 @@ function httpsUrl(value) {
   }
 }
 
-function formatDate(value, timeZone) {
-  const options = { dateStyle: 'full', timeStyle: 'short' };
+function formatDate(value, timeZone, options) {
   try {
     return new Intl.DateTimeFormat('es-UY', { ...options, timeZone: timeZone || 'UTC' }).format(value);
   } catch {
-    return new Intl.DateTimeFormat('es-UY', { ...options, timeZone: 'UTC' }).format(value) + ' UTC';
+    return new Intl.DateTimeFormat('es-UY', { ...options, timeZone: 'UTC' }).format(value);
   }
 }
 
@@ -71,10 +56,12 @@ function renderCountdown(date) {
       clearInterval(countdownTimer);
       return;
     }
-    const minutes = Math.ceil(remaining / 60000);
-    $('days').textContent = Math.floor(minutes / 1440);
-    $('hours').textContent = Math.floor(minutes / 60) % 24;
-    $('minutes').textContent = minutes % 60;
+    const seconds = Math.floor(remaining / 1000);
+    const pad = value => String(value).padStart(2, '0');
+    $('days').textContent = Math.floor(seconds / 86400);
+    $('hours').textContent = pad(Math.floor(seconds / 3600) % 24);
+    $('minutes').textContent = pad(Math.floor(seconds / 60) % 60);
+    $('seconds').textContent = pad(seconds % 60);
   }
   countdownTimer = setInterval(update, 1000);
   update();
@@ -83,17 +70,25 @@ function renderCountdown(date) {
 function renderEvent(event, name) {
   const title = event.eventTitle || 'Invitación de cumpleaños';
   document.title = title;
-  // La última palabra del título va en grande, como en el afiche.
-  const split = title.lastIndexOf(' ') + 1;
-  $('title-lead').textContent = title.slice(0, split).trim();
-  $('title-name').textContent = title.slice(split);
+  const split = title.match(/^(.+?)\s+(de\s+.+)$/i) || title.match(/^(.+)\s+(\S+)$/) || ['', title, ''];
+  const [, lead, namePart] = split;
+  $('title-lead').textContent = lead;
+  $('title-name').textContent = namePart;
+  $('title-name').hidden = !namePart;
+  $('event-title').classList.toggle('compact-lead', lead.length === 6 && !lead.includes(' '));
+  $('event-title').classList.toggle('long-title', lead.length > 6 || namePart.length > 8);
   $('closing-title').textContent = title;
   $('greeting').textContent = `¡Hola, ${name}!`;
   $('intro').textContent = event.intro;
   $('intro').hidden = !event.intro;
   const date = new Date(event.dateTime);
   $('event-date').dateTime = event.dateTime;
-  $('event-date').textContent = formatDate(date, event.timeZone);
+  $('event-date-full').textContent = formatDate(date, event.timeZone, { dateStyle: 'full', timeStyle: 'short' });
+  $('event-day').textContent = formatDate(date, event.timeZone, { day: 'numeric' });
+  const month = formatDate(date, event.timeZone, { month: 'long' });
+  $('event-month').textContent = month.charAt(0).toUpperCase() + month.slice(1);
+  const time = formatDate(date, event.timeZone, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  $('event-hour').textContent = time.replace(/:00$/, '') + 'h';
   $('calendar').href = calendarUrl(event, date);
   renderCountdown(date);
 
@@ -108,12 +103,14 @@ function renderEvent(event, name) {
 
   const localImage = /^assets\/[^/\\?#]+\.(?:jpe?g|png|webp)$/i.test(event.coverImage);
   const cover = localImage ? event.coverImage : httpsUrl(event.coverImage);
-  $('cover').hidden = !cover;
-  if (cover) {
-    $('cover-image').alt = event.coverAlt;
-    $('cover-image').onerror = () => { $('cover').hidden = true; };
-    $('cover-image').src = cover;
-  }
+  const coverImage = $('cover-image');
+  coverImage.alt = cover ? event.coverAlt : defaultCoverAlt;
+  coverImage.onerror = cover ? () => {
+    coverImage.onerror = null;
+    coverImage.alt = defaultCoverAlt;
+    coverImage.src = defaultCover;
+  } : null;
+  coverImage.src = cover || defaultCover;
 }
 
 function toggleRsvpDetails() {
@@ -133,10 +130,60 @@ function renderAttendees({ total, names }) {
   $('attendee-names').hidden = names.length === 0;
 }
 
-function renderSongs(songs) {
+function showSlide(carousel, index = 0, animate = false) {
+  const slides = [...carousel.querySelector('.slides').children];
+  const controls = carousel.querySelector('.carousel-controls');
+  controls.hidden = slides.length < 2;
+  slides.forEach((slide, position) => { slide.inert = position !== index; });
+  if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    slides[index].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
+  }
+}
+
+for (const carousel of document.querySelectorAll('.carousel')) {
+  carousel.querySelector('.carousel-controls').addEventListener('click', event => {
+    const button = event.target.closest('[data-step]');
+    if (!button) return;
+    const slides = [...carousel.querySelector('.slides').children];
+    const index = slides.findIndex(slide => !slide.inert);
+    showSlide(carousel, (index + Number(button.dataset.step) + slides.length) % slides.length, true);
+  });
+}
+
+function renderSongs(songs, topSongs) {
   $('song-history').hidden = songs.length === 0;
   $('song-list').replaceChildren(...songs.map(({ title, artist }) =>
     element('li', artist ? `${title} — ${artist}` : title)));
+
+  const rankedSongs = topSongs ?? [];
+  $('top-songs-empty').hidden = topSongs == null || rankedSongs.length > 0;
+  $('top-songs-unavailable').hidden = topSongs != null;
+  $('song-carousel').hidden = rankedSongs.length === 0;
+  $('top-song-list').replaceChildren(...rankedSongs.map(({ title, count }) => {
+    const slide = element('p', title);
+    slide.className = 'slide song-slide';
+    slide.append(element('small', count === 1 ? '1 pedido' : `${count} pedidos`));
+    return slide;
+  }));
+  showSlide($('song-carousel'));
+}
+
+musicToggle.addEventListener('click', async () => {
+  if (!music.paused) {
+    music.pause();
+    return;
+  }
+  $('music-status').textContent = '';
+  try {
+    await music.play();
+  } catch (error) {
+    if (error.name !== 'AbortError') $('music-status').textContent = 'No pudimos reproducir la música.';
+  }
+});
+for (const event of ['play', 'pause', 'error']) {
+  music.addEventListener(event, () => {
+    musicToggle.setAttribute('aria-pressed', String(!music.paused && !music.error));
+  });
 }
 
 function renderWall(messages) {
@@ -211,6 +258,7 @@ function showAccess(message, allowRetry = false) {
   const hadFocus = $('invitation').contains(document.activeElement);
   photoObserver?.disconnect();
   clearInterval(countdownTimer);
+  music.pause();
   $('invitation').hidden = true;
   $('access').hidden = false;
   $('access-status').textContent = message;
@@ -230,7 +278,7 @@ async function loadInvitation() {
     renderEvent(state.event, state.guest.name);
     renderRsvp(state.guest);
     renderAttendees(state.attendees);
-    renderSongs(state.songs);
+    renderSongs(state.songs, state.topSongs);
     renderWall(state.messages);
     renderPhotos(state.photos);
     const wasRetry = document.activeElement === $('retry');
@@ -301,8 +349,8 @@ connectForm('rsvp-form', {
 });
 connectForm('song-form', {
   action: 'song',
-  read: data => ({ title: data.get('title'), artist: data.get('artist') }),
-  render: ({ songs }) => renderSongs(songs),
+  read: data => ({ title: data.get('title') }),
+  render: ({ songs, topSongs }) => renderSongs(songs, topSongs),
   success: '¡Gracias por la sugerencia!'
 });
 connectForm('wall-form', {

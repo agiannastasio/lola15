@@ -6,11 +6,9 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <title>Invitación</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&display=swap">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script type="module" src="js/app.js?v=6"></script>
+  <link rel="preload" href="assets/invitation/caveat-brush.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script type="module" src="js/app.js?v=10"></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -18,61 +16,86 @@
     <div class="access" id="access">
       <h1>Invitación</h1>
       <p role="status" id="access-status">Cargando tu invitación…</p>
-      <button type="button" id="retry" hidden>Volver a intentar</button>
+      <button class="button" type="button" id="retry" hidden>Volver a intentar</button>
     </div>
 
     <div id="invitation" hidden>
+      <svg width="0" height="0" aria-hidden="true" class="filter-definitions">
+        <filter id="crayon" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="grain"/>
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.2 3.25" result="pores"/>
+          <feComposite in="SourceGraphic" in2="pores" operator="in" result="paint"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="7" result="wobble"/>
+          <feDisplacementMap in="paint" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </svg>
+
       <header class="hero">
-        <div class="picture">
-          <img class="figure" src="assets/black-dress.webp" width="1086" height="1448" alt="Lola, de pie, con vestido negro y campera de cuero">
-          <div class="copy">
-            <h1 id="event-title"><span id="title-lead"></span> <span id="title-name"></span></h1>
-            <div id="countdown" class="countdown" role="group" aria-label="Cuenta regresiva">
-              <div><span id="days">0</span> <small>días</small></div>
-              <div><span id="hours">0</span> <small>horas</small></div>
-              <div><span id="minutes">0</span> <small>minutos</small></div>
+        <p class="hero-kicker brush">Te invitaron a</p>
+        <div class="hero-heading">
+          <h1 id="event-title" class="brush"><span id="title-lead"></span> <span id="title-name"></span></h1>
+          <button class="music-button" type="button" id="music-toggle" aria-label="Música" aria-pressed="false">
+            <span class="music-glyph"><img src="assets/invitation/music-doodle.webp" width="76" height="76" alt=""></span>
+          </button>
+          <audio id="music" src="assets/atlasaudio-summer-party-590004.mp3" loop preload="none"></audio>
+          <p class="sr-only" id="music-status" role="status"></p>
+        </div>
+        <div class="hero-photo">
+          <img id="cover-image" src="assets/cover.webp" alt="Lola sentada en un mirador frente al mar" fetchpriority="high">
+        </div>
+        <div id="countdown" class="countdown" role="timer" aria-label="Cuenta regresiva">
+          <span class="countdown-label note">faltan</span>
+          <span class="countdown-scribble"><span id="days" class="brush">0</span></span>
+          <div>
+            <div class="countdown-unit brush">días</div>
+            <div class="countdown-clock note">
+              <span id="hours">00</span> <abbr title="horas">h</abbr>
+              <span id="minutes">00</span> <abbr title="minutos">min</abbr>
+              <span id="seconds">00</span> <abbr title="segundos">s</abbr>
             </div>
-            <p id="countdown-ended" hidden>¡Llegó el gran día!</p>
-            <a class="cta" href="#confirmar">Confirmá asistencia</a>
           </div>
         </div>
+        <p id="countdown-ended" class="note" hidden>¡Llegó el gran día!</p>
+        <a class="button hero-cta" href="#confirmar"><span>Confirmá asistencia</span></a>
       </header>
-
-      <p id="greeting" class="greeting"></p>
-      <p id="intro"></p>
-      <figure id="cover" class="cover" hidden>
-        <img alt="" id="cover-image">
-      </figure>
-
-      <nav class="section-nav" aria-label="Secciones de la invitación">
-        <a href="#evento">Evento</a>
-        <a href="#confirmar">Asistencia</a>
-        <a href="#canciones">Canciones</a>
-        <a href="#detalles">Detalles</a>
-        <a href="#regalos">Regalos</a>
-        <a href="#muro">Mensajes</a>
-        <a href="#album">Fotos</a>
-      </nav>
 
       <div class="sections">
         <section id="evento" aria-labelledby="event-heading">
-          <h2 id="event-heading">Cuándo y dónde</h2>
-          <p class="event-date"><time id="event-date"></time></p>
+          <h2 id="event-heading" class="sr-only">Cuándo y dónde</h2>
+          <time id="event-date" class="event-date">
+            <span class="sr-only" id="event-date-full"></span>
+            <span class="event-day brush" aria-hidden="true"><span id="event-day"></span><span class="event-month"> de <span id="event-month"></span></span></span>
+            <span class="event-hour brush" id="event-hour" aria-hidden="true"></span>
+          </time>
+          <img class="full-bleed date-underline" src="assets/invitation/date-underline.webp" width="390" height="56" alt="">
           <div id="venue" hidden>
-            <p id="venue-name"></p>
-            <p id="venue-address"></p>
-            <a id="map" hidden>Ver ubicación</a>
+            <p id="venue-name" class="venue-name brush"></p>
+            <p id="venue-address" class="venue-address"></p>
+            <a class="button" id="map" target="_blank" rel="noopener noreferrer" hidden><span>Cómo llegar</span></a>
           </div>
-          <a id="calendar" target="_blank" rel="noopener noreferrer">Agendar en Google Calendar</a>
+          <a class="text-link" id="calendar" target="_blank" rel="noopener noreferrer">Agendar en Google Calendar</a>
         </section>
 
         <section id="confirmar" aria-labelledby="rsvp-heading">
-          <h2 id="rsvp-heading">¿Venís?</h2>
+          <div class="rsvp-heading">
+            <h2 id="rsvp-heading" class="brush">Venís? <span class="rsvp-prompt">Confirmá plis</span></h2>
+            <img src="assets/invitation/rsvp-doodle.webp" width="116" height="116" alt="" loading="lazy">
+          </div>
+          <p id="greeting" class="greeting note"></p>
+          <p id="intro"></p>
           <form id="rsvp-form">
             <fieldset>
-              <legend>Tu asistencia</legend>
-              <label class="choice"><input type="radio" name="attendance" value="yes" required> Sí, voy</label>
-              <label class="choice"><input type="radio" name="attendance" value="no"> No puedo ir</label>
+              <legend class="sr-only">Tu asistencia</legend>
+              <div class="attendance-options">
+                <label class="attendance-option">
+                  <input type="radio" name="attendance" value="yes" required>
+                  <span>Sí, voy</span>
+                </label>
+                <label class="attendance-option">
+                  <input type="radio" name="attendance" value="no">
+                  <span>No puedo ir</span>
+                </label>
+              </div>
             </fieldset>
             <div id="rsvp-details" hidden>
               <label for="dietary">Restricciones alimentarias <span class="optional">(opcional)</span></label>
@@ -80,8 +103,8 @@
               <p class="help" id="dietary-help">Solo las verá la organización.</p>
               <label class="choice"><input id="share-name" name="shareName" type="checkbox"> Mostrar mi nombre en la lista de confirmados</label>
             </div>
-            <button type="submit">Guardar respuesta</button>
-            <p role="status" class="form-status"></p>
+            <button class="button" type="submit"><span>Guardar respuesta</span></button>
+            <p role="status" class="form-status note"></p>
           </form>
           <div class="attendees">
             <h3>Personas confirmadas</h3>
@@ -91,15 +114,30 @@
         </section>
 
         <section id="canciones" aria-labelledby="songs-heading">
-          <h2 id="songs-heading">Sugerí una canción</h2>
+          <img class="full-bleed playlist-doodles" src="assets/invitation/playlist-doodles.webp" width="390" height="76" alt="" loading="lazy">
+          <h2 id="songs-heading" class="brush">la playliss</h2>
+          <p class="song-intro">mandá los temas que quieras para la fiesta!</p>
           <form id="song-form">
-            <label for="song-title">Título</label>
-            <input id="song-title" name="title" required maxlength="100">
-            <label for="song-artist">Artista <span class="optional">(opcional)</span></label>
-            <input id="song-artist" name="artist" maxlength="100">
-            <button type="submit">Enviar canción</button>
-            <p role="status" class="form-status"></p>
+            <div class="song-fields">
+              <label for="song-title" class="sr-only">Título de la canción</label>
+              <input id="song-title" name="title" placeholder="Título de la canción" required maxlength="100" aria-describedby="song-help">
+              <button class="button button-small" type="submit"><span>Sumar</span></button>
+            </div>
+            <p class="help" id="song-help">Tu sugerencia puede aparecer en «Más pedidas».</p>
+            <p role="status" class="form-status note"></p>
           </form>
+          <div class="top-songs" id="top-songs" aria-labelledby="top-songs-heading">
+            <h3 id="top-songs-heading" class="note">Más pedidas</h3>
+            <p id="top-songs-empty" hidden>Todavía no hay canciones sugeridas.</p>
+            <p id="top-songs-unavailable" hidden>Las canciones más pedidas todavía no están disponibles.</p>
+            <div class="carousel" id="song-carousel" hidden>
+              <div id="top-song-list" class="slides" aria-live="polite"></div>
+              <div class="carousel-controls" hidden>
+                <button type="button" data-step="-1" aria-label="Canción anterior">‹</button>
+                <button type="button" data-step="1" aria-label="Canción siguiente">›</button>
+              </div>
+            </div>
+          </div>
           <div id="song-history" hidden>
             <h3>Tus sugerencias</h3>
             <ul id="song-list"></ul>
@@ -107,51 +145,43 @@
         </section>
 
         <section id="detalles" aria-labelledby="details-heading">
-          <h2 id="details-heading">Detalles de la fiesta</h2>
-          <p>Texto de ejemplo: lo que conviene saber antes de venir.</p>
-          <details>
-            <summary>Código de vestimenta</summary>
-            <p>Texto de ejemplo: elegante. Acá va la orientación para elegir qué ponerse.</p>
-          </details>
-          <details>
-            <summary>Consejos y notas</summary>
-            <p>Texto de ejemplo: horarios, estacionamiento y otros datos útiles.</p>
-          </details>
+          <h2 id="details-heading" class="note">dresscode</h2>
+          <p class="dress-code">Vestimenta Formal</p>
+          <img class="dress-doodle" src="assets/invitation/dress-doodle.webp" width="160" height="160" alt="" loading="lazy">
         </section>
 
         <section id="regalos" aria-labelledby="gifts-heading">
-          <h2 id="gifts-heading">Regalos</h2>
-          <p>Texto de ejemplo: tu compañía es lo más importante.</p>
-          <details>
-            <summary>Ver opciones de regalo</summary>
-            <p>Texto de ejemplo: acá van las opciones de regalo.</p>
+          <h2 id="gifts-heading" class="sr-only">Regalos</h2>
+          <details class="gift-details">
+            <summary class="button"><span>Ver opciones de regalo</span></summary>
+            <p>Tu compañía es lo más importante.</p>
           </details>
+          <img class="heart-doodle" src="assets/invitation/heart-doodle.webp" width="120" height="120" alt="" loading="lazy">
         </section>
 
         <section id="muro" aria-labelledby="wall-heading">
-          <h2 id="wall-heading">Muro de mensajes</h2>
+          <h2 id="wall-heading" class="brush">Muro de mensajes</h2>
           <form id="wall-form">
             <label for="message">Tu mensaje</label>
             <textarea id="message" name="message" required rows="3" maxlength="500" aria-describedby="wall-help"></textarea>
             <p class="help" id="wall-help">Tu mensaje y tu nombre serán visibles para las personas invitadas.</p>
-            <button type="submit">Publicar mensaje</button>
-            <p role="status" class="form-status"></p>
+            <button class="button" type="submit"><span>Publicar mensaje</span></button>
+            <p role="status" class="form-status note"></p>
           </form>
           <p id="wall-empty">Todavía no hay mensajes.</p>
           <ul id="wall-list" class="wall-list"></ul>
         </section>
 
         <section id="album" aria-labelledby="album-heading">
-          <h2 id="album-heading">Álbum compartido</h2>
+          <h2 id="album-heading" class="brush">Álbum compartido</h2>
           <form id="photo-form">
             <label for="photo">Elegí una foto</label>
             <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="photo-help">
             <p class="help" id="photo-help">JPG, PNG o WebP de hasta 20 MB. La foto y tu nombre serán visibles para las personas invitadas.</p>
             <label for="description">Descripción de la foto</label>
-            <input id="description" name="description" required maxlength="150" aria-describedby="description-help">
-            <p class="help" id="description-help">Contá qué se ve para quienes no puedan verla.</p>
-            <button type="submit">Compartir foto</button>
-            <p role="status" class="form-status"></p>
+            <input id="description" name="description" required maxlength="150">
+            <button class="button" type="submit"><span>Compartir foto</span></button>
+            <p role="status" class="form-status note"></p>
           </form>
           <p id="photo-empty">Todavía no hay fotos.</p>
           <ul id="photo-list" class="photo-list"></ul>
@@ -159,9 +189,16 @@
       </div>
 
       <footer class="closing">
-        <p id="closing-title"></p>
-        <a href="#confirmar">Confirmar asistencia</a>
-        <a href="#canciones">Sugerir canción</a>
+        <p id="closing-title" class="brush"></p>
+        <nav aria-label="Secciones de la invitación">
+          <a href="#evento">Evento</a>
+          <a href="#confirmar">Asistencia</a>
+          <a href="#canciones">Canciones</a>
+          <a href="#detalles">Detalles</a>
+          <a href="#regalos">Regalos</a>
+          <a href="#muro">Mensajes</a>
+          <a href="#album">Fotos</a>
+        </nav>
       </footer>
     </div>
   </main>

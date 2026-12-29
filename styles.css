@@ -44,7 +44,7 @@ a { color: #6e4f06; text-underline-offset: .2em; }
 a:hover { color: #4a3504; }
 p, h1, h2, h3, figure { margin: 0; }
 p + p { margin-top: .45rem; }
-h2 { font-size: clamp(2.5rem, 15cqi, 3.65rem); line-height: .98; }
+h2 { font-size: clamp(2.5rem, 15cqi, 3.65rem); line-height: .875; }
 h3 { font-size: 1rem; }
 button, input, textarea { color: inherit; font: inherit; }
 button, summary { cursor: pointer; }
@@ -70,11 +70,12 @@ button, summary { cursor: pointer; }
 
 .skip:focus { transform: none; }
 .access { padding: 2.5rem var(--gutter); }
-.access h1 { font: 3.5rem/1 var(--brush); }
+.access h1 { font: 3.5rem/.875 var(--brush); }
 .access p { margin-block: .75rem; }
 .filter-definitions { position: absolute; }
 .brush { font-family: var(--brush); font-weight: 400; filter: url(#crayon); }
 .note { font: 700 1.875rem/1.1 var(--hand); color: var(--silver); }
+h2.note { line-height: .875; }
 
 .button {
   display: grid;
@@ -218,7 +219,7 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
 .event-month { font-size: .55em; }
 .event-hour { color: var(--gold); font-size: clamp(2.5rem, 15.4cqi, 3.75rem); line-height: 1; }
 .date-underline { margin-block: .625rem; }
-.venue-name { font-size: clamp(3rem, 17.4cqi, 4.25rem); line-height: 1; overflow-wrap: anywhere; }
+.venue-name { font-size: clamp(3rem, 17.4cqi, 4.25rem); line-height: .875; overflow-wrap: anywhere; }
 .venue-address { margin-top: .3rem; font-size: .875rem; }
 #map { margin-top: 1.25rem; }
 .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; }
@@ -233,7 +234,6 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
 
 .rsvp-heading h2 {
   font-size: clamp(3.7rem, 22.55cqi, 5.5rem);
-  line-height: .9;
   transform: rotate(-6deg);
   white-space: nowrap;
 }
@@ -308,7 +308,7 @@ ul { margin-block: .5rem 0; padding-inline-start: 1.25rem; overflow-wrap: anywhe
 
 #canciones { margin-top: 3rem; }
 .playlist-doodles { margin-bottom: 1.5rem; }
-#songs-heading { font-size: clamp(3.4rem, 18.45cqi, 4.5rem); line-height: .9; }
+#songs-heading { font-size: clamp(3.4rem, 18.45cqi, 4.5rem); }
 .song-intro { margin-top: .5rem; font-size: .9375rem; }
 #song-form { margin-top: 1.125rem; }
 .song-fields { grid-template-columns: minmax(0, 1fr) min(29cqi, 6.75rem); align-items: center; }
@@ -334,17 +334,17 @@ ul { margin-block: .5rem 0; padding-inline-start: 1.25rem; overflow-wrap: anywhe
   font: 2rem/1 var(--brush);
 }
 
-#detalles { position: relative; }
-.dress-code { margin-top: .35rem; font: 400 min(5rem, 17cqi)/.875 Georgia, serif; }
+.dress-code { margin-top: .35rem; padding-bottom: .35em; font: 400 min(5rem, 17cqi)/.875 Georgia, serif; }
+.dress-code-finish { display: block; position: relative; }
 .dress-doodle {
   position: absolute;
-  top: calc(100% - .75rem);
-  right: -1.15rem;
-  width: min(31cqi, 7.5rem);
+  right: 0;
+  bottom: -.35em;
+  width: min(27cqi, 6.5rem);
   pointer-events: none;
 }
 
-#regalos { margin-top: 6rem; }
+#regalos { margin-top: 4rem; }
 .gift-details summary {
   display: flex;
   justify-content: center;

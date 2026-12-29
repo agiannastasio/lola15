@@ -105,31 +105,31 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
   flex-direction: column;
   align-items: center;
   gap: .625rem;
-  min-height: clamp(42rem, 100svh, 52.75rem);
+  min-height: min(100svh, 52.75rem);
   padding-block: .875rem 1rem;
 }
 
 .hero-title { width: 100%; }
-.hero-kicker { margin-left: 2.125rem; font-size: 2.025rem; line-height: 1; }
+.hero-kicker { margin-left: 2.125rem; font-size: min(2.025rem, 8.31cqi, 3.84svh); line-height: 1; }
 .hero-heading { position: relative; margin-inline: var(--gutter); }
 #event-title { line-height: .75; text-align: start; }
 #title-lead, #title-name { display: block; overflow-wrap: anywhere; }
 #title-lead {
   padding-inline-end: 19.5cqi;
-  font-size: clamp(3.5rem, 29cqi, 7.5rem);
+  font-size: clamp(3.5rem, min(29cqi, 13.5svh), 7.5rem);
 }
 
-#title-name { font-size: clamp(3.5rem, 28.7cqi, 7rem); }
-#event-title.compact-lead #title-lead { font-size: clamp(2.75rem, 23cqi, 5.625rem); }
+#title-name { font-size: clamp(3.5rem, min(28.7cqi, 13.3svh), 7rem); }
+#event-title.compact-lead #title-lead { font-size: clamp(2.75rem, min(23cqi, 10.75svh), 5.625rem); }
 #event-title.long-title #title-lead, #event-title.long-title #title-name {
-  font-size: clamp(2.75rem, 19cqi, 5rem);
+  font-size: clamp(2.75rem, min(19cqi, 9svh), 5rem);
 }
 
 .music-button {
   position: absolute;
   top: .35rem;
   right: 0;
-  width: clamp(2.75rem, 19.5cqi, 4.75rem);
+  width: clamp(2.75rem, min(19.5cqi, 9.2svh), 4.75rem);
   aspect-ratio: 1;
   padding: .2rem;
   border: 0;
@@ -161,8 +161,22 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
   21% { transform: translate(1px, -6px) rotate(11deg); }
 }
 
-.hero-photo { position: relative; flex: 1 0 16rem; width: 100%; }
+.hero-photo {
+  position: relative;
+  flex: 1 0 clamp(13rem, 37svh, 16rem);
+  width: 100%;
+  container-type: size;
+}
+
 .hero-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+
+@container (min-aspect-ratio: 6 / 5) {
+  .hero-photo img { object-position: 50% 52%; }
+}
+
+@container (min-aspect-ratio: 3 / 2) {
+  .hero-photo img { object-position: 50% 43%; }
+}
 
 .hero-photo::before, .hero-photo::after {
   content: '';

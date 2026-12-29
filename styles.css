@@ -203,7 +203,7 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
 .countdown-clock { font-size: clamp(1.05rem, 6.15cqi, 1.5rem); white-space: nowrap; }
 .countdown-clock abbr { text-decoration: none; }
 #countdown-ended { display: grid; align-items: center; min-height: 4.875rem; }
-.hero-cta { width: calc(100% - var(--gutter) * 2); text-transform: none; }
+.hero-line { color: var(--gold); font-size: clamp(2rem, 9cqi, 2.625rem); line-height: .875; }
 
 .scroll-cue {
   display: grid;

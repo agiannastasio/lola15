@@ -133,17 +133,8 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
   width: clamp(2.75rem, 19.5cqi, 4.75rem);
   aspect-ratio: 1;
   padding: .2rem;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  background-color: #f8edc9;
-  box-shadow: 0 2px 0 var(--gold);
-}
-
-.music-button:hover { background-color: #f2e2ad; }
-.music-button:active { translate: 0 2px; box-shadow: none; }
-.music-button[aria-pressed='true'] {
-  background-color: #dfca8d;
-  box-shadow: inset 0 1px 0 var(--gold);
+  border: 0;
+  background-color: transparent;
 }
 
 .music-glyph { display: block; position: relative; }
@@ -159,10 +150,16 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
   transform-origin: 83% 36%;
 }
 
-.music-button:is(:hover, :focus-visible, [aria-pressed='true']) .music-glyph::after { transform: rotate(14deg); }
-
 @media (prefers-reduced-motion: no-preference) {
-  .music-glyph::after { transition: transform .18s ease-out; }
+  .music-glyph::after { animation: music-note-hop 2.8s ease-out infinite; }
+  .music-button[aria-pressed='true'] .music-glyph::after { animation-duration: 1.7s; }
+}
+
+@keyframes music-note-hop {
+  0%, 29%, 100% { transform: translateY(0) rotate(-12deg); }
+  7% { transform: translate(2px, -11px) rotate(19deg); }
+  14% { transform: translateY(1px) rotate(-18deg); }
+  21% { transform: translate(1px, -6px) rotate(11deg); }
 }
 
 .hero-photo { position: relative; flex: 1 0 16rem; width: 100%; }

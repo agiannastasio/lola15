@@ -240,7 +240,6 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
 
 .rsvp-heading img { width: min(29.75cqi, 7.25rem); margin-right: -.75rem; }
 .rsvp-prompt { display: block; margin-top: 0; color: var(--gold); font: 700 1.875rem/1 var(--hand); }
-.greeting { color: var(--gold); }
 #intro { margin-bottom: .8rem; }
 fieldset { margin: 0 0 .75rem; padding: 0; border: 0; }
 form label, legend { font-weight: 650; }

@@ -78,9 +78,7 @@ function renderEvent(event, name) {
   $('event-title').classList.toggle('compact-lead', lead.length === 6 && !lead.includes(' '));
   $('event-title').classList.toggle('long-title', lead.length > 6 || namePart.length > 8);
   $('closing-title').textContent = title;
-  $('greeting').textContent = `¡Hola, ${name}!`;
-  $('intro').textContent = event.intro;
-  $('intro').hidden = !event.intro;
+  $('intro').textContent = [`Hola, ${name}!`, event.intro].filter(Boolean).join(' ');
   const date = new Date(event.dateTime);
   $('event-date').dateTime = event.dateTime;
   $('event-date-full').textContent = formatDate(date, event.timeZone, { dateStyle: 'full', timeStyle: 'short' });

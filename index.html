@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Invitación</title>
   <link rel="preload" href="assets/invitation/caveat-brush.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
   <script type="module" src="js/app.js?v=11"></script>
 </head>
 <body>
@@ -27,11 +27,6 @@
           <feComposite in="SourceGraphic" in2="pores" operator="in" result="paint"/>
           <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="7" result="wobble"/>
           <feDisplacementMap in="paint" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-        <filter id="gold-crayon" x="-10%" y="-15%" width="120%" height="130%" color-interpolation-filters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="4" result="grain"/>
-          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.68" result="pores"/>
-          <feComposite in="SourceGraphic" in2="pores" operator="in"/>
         </filter>
       </svg>
 

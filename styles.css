@@ -366,7 +366,7 @@ ul { margin-block: .5rem 0; padding-inline-start: 1.25rem; overflow-wrap: anywhe
 .top-songs h3 { color: var(--gold); }
 #top-songs-empty, #top-songs-unavailable { margin-top: .35rem; }
 .carousel { margin-top: .5rem; }
-.slides { display: grid; }
+.slides { display: grid; overflow-x: clip; }
 .slide { grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; }
 .slide[inert] { visibility: hidden; }
 .song-slide { font: 700 1.6rem/1.12 var(--hand); }

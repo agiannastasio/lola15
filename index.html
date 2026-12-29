@@ -122,10 +122,9 @@
           <form id="song-form">
             <div class="song-fields">
               <label for="song-title" class="sr-only">Título de la canción</label>
-              <input id="song-title" name="title" placeholder="Título de la canción" required maxlength="100" aria-describedby="song-help">
+              <input id="song-title" name="title" placeholder="Título de la canción" required maxlength="100">
               <button class="button button-small" type="submit"><span>Sumar</span></button>
             </div>
-            <p class="help" id="song-help">Tu sugerencia puede aparecer en «Más pedidas».</p>
             <p role="status" class="form-status note"></p>
           </form>
           <div class="top-songs" id="top-songs" aria-labelledby="top-songs-heading">
@@ -133,7 +132,7 @@
             <p id="top-songs-empty" hidden>Todavía no hay canciones sugeridas.</p>
             <p id="top-songs-unavailable" hidden>Las canciones más pedidas todavía no están disponibles.</p>
             <div class="carousel" id="song-carousel" hidden>
-              <div id="top-song-list" class="slides" aria-live="polite"></div>
+              <div id="top-song-list" class="slides" aria-live="off"></div>
               <div class="carousel-controls" hidden>
                 <button type="button" data-step="-1" aria-label="Canción anterior">‹</button>
                 <button type="button" data-step="1" aria-label="Canción siguiente">›</button>

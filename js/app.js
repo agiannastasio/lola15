@@ -128,23 +128,41 @@ function renderAttendees({ total, names }) {
   $('attendee-names').hidden = names.length === 0;
 }
 
-function showSlide(carousel, index = 0, animate = false) {
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function showSlide(carousel, index = 0, step = 0) {
   const slides = [...carousel.querySelector('.slides').children];
-  const controls = carousel.querySelector('.carousel-controls');
-  controls.hidden = slides.length < 2;
+  const previous = slides.find(slide => !slide.inert);
+  carousel.querySelector('.carousel-controls').hidden = slides.length < 2;
   slides.forEach((slide, position) => { slide.inert = position !== index; });
-  if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    slides[index].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' });
-  }
+  if (!step || reducedMotion.matches) return;
+  const timing = { duration: 450, easing: 'ease-in-out' };
+  const from = { transform: `translateX(${step * 100}%)`, visibility: 'visible' };
+  const center = { transform: 'none', visibility: 'visible' };
+  const to = { transform: `translateX(${step * -100}%)`, visibility: 'visible' };
+  previous.animate([center, to], timing);
+  slides[index].animate([from, center], timing);
+}
+
+function moveSlide(carousel, step) {
+  const slides = [...carousel.querySelector('.slides').children];
+  if (slides.length < 2) return;
+  const index = slides.findIndex(slide => !slide.inert);
+  showSlide(carousel, (index + step + slides.length) % slides.length, step);
 }
 
 for (const carousel of document.querySelectorAll('.carousel')) {
+  // Avanza sola hasta que la persona usa las flechas; se detiene con el puntero o el foco encima.
+  const autoplay = setInterval(() => {
+    if (reducedMotion.matches || document.hidden || carousel.matches(':hover, :focus-within')) return;
+    moveSlide(carousel, 1);
+  }, 4000);
   carousel.querySelector('.carousel-controls').addEventListener('click', event => {
     const button = event.target.closest('[data-step]');
     if (!button) return;
-    const slides = [...carousel.querySelector('.slides').children];
-    const index = slides.findIndex(slide => !slide.inert);
-    showSlide(carousel, (index + Number(button.dataset.step) + slides.length) % slides.length, true);
+    clearInterval(autoplay);
+    carousel.querySelector('.slides').setAttribute('aria-live', 'polite');
+    moveSlide(carousel, Number(button.dataset.step));
   });
 }
 

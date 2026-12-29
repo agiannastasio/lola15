@@ -108,13 +108,12 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
   padding-block: .875rem 1rem;
 }
 
-.hero-kicker, .hero-heading { width: calc(100% - var(--gutter) * 2); }
-.hero-kicker { font-size: 2.125rem; line-height: 1; }
-.hero-heading { position: relative; }
-#event-title { line-height: .84; text-align: start; }
+.hero-title { width: 100%; }
+.hero-kicker { margin-left: 1.375rem; font-size: 2.125rem; line-height: 1; }
+.hero-heading { position: relative; margin-inline: var(--gutter); }
+#event-title { line-height: .75; text-align: start; }
 #title-lead, #title-name { display: block; overflow-wrap: anywhere; }
 #title-lead {
-  min-height: .84em;
   padding-inline-end: 19.5cqi;
   font-size: clamp(3.5rem, 29cqi, 7.5rem);
 }
@@ -123,7 +122,6 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
 #event-title.compact-lead #title-lead { font-size: clamp(2.75rem, 23cqi, 5.625rem); }
 #event-title.long-title #title-lead, #event-title.long-title #title-name {
   font-size: clamp(2.75rem, 19cqi, 5rem);
-  line-height: .95;
 }
 
 .music-button {

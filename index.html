@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Invitación</title>
   <link rel="preload" href="assets/invitation/caveat-brush.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script type="module" src="js/app.js?v=10"></script>
 </head>
 <body>
@@ -31,14 +31,16 @@
       </svg>
 
       <header class="hero">
-        <p class="hero-kicker brush">Te invitaron a</p>
-        <div class="hero-heading">
-          <h1 id="event-title" class="brush"><span id="title-lead"></span> <span id="title-name"></span></h1>
-          <button class="music-button" type="button" id="music-toggle" aria-label="Música" aria-pressed="false">
-            <span class="music-glyph"><img src="assets/invitation/music-doodle.webp" width="76" height="76" alt=""></span>
-          </button>
-          <audio id="music" src="assets/atlasaudio-summer-party-590004.mp3" loop preload="none"></audio>
-          <p class="sr-only" id="music-status" role="status"></p>
+        <div class="hero-title">
+          <p class="hero-kicker brush">Te invitaron a</p>
+          <div class="hero-heading">
+            <h1 id="event-title" class="brush"><span id="title-lead"></span> <span id="title-name"></span></h1>
+            <button class="music-button" type="button" id="music-toggle" aria-label="Música" aria-pressed="false">
+              <span class="music-glyph"><img src="assets/invitation/music-doodle.webp" width="76" height="76" alt=""></span>
+            </button>
+            <audio id="music" src="assets/atlasaudio-summer-party-590004.mp3" loop preload="none"></audio>
+            <p class="sr-only" id="music-status" role="status"></p>
+          </div>
         </div>
         <div class="hero-photo">
           <img id="cover-image" src="assets/cover.webp" alt="Lola sentada en un mirador frente al mar" fetchpriority="high">

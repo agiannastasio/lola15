@@ -213,10 +213,18 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
   margin-inline: calc(-1 * var(--gutter));
 }
 
-.event-date { display: grid; width: fit-content; max-width: 100%; }
+.event-date { position: relative; display: block; width: fit-content; max-width: 100%; }
+.event-day { display: block; }
 .event-day { font-size: clamp(4.5rem, 26.67cqi, 6.5rem); line-height: .9; }
 .event-month { font-size: .55em; }
-.event-hour { justify-self: end; color: var(--gold); font-size: clamp(2.5rem, 15.4cqi, 3.75rem); line-height: 1; }
+.event-hour {
+  position: absolute;
+  top: -.16em;
+  right: .2em;
+  color: var(--gold);
+  font-size: clamp(2.5rem, 15.4cqi, 3.75rem);
+  line-height: 1;
+}
 .date-underline { margin-block: .625rem; }
 .venue-name { font-size: clamp(3rem, 17.4cqi, 4.25rem); line-height: .875; overflow-wrap: anywhere; }
 .venue-address { margin-top: .3rem; font-size: .875rem; }

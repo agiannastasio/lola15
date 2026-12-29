@@ -110,7 +110,7 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
 }
 
 .hero-title { width: 100%; }
-.hero-kicker { margin-left: 1.375rem; font-size: 2.125rem; line-height: 1; }
+.hero-kicker { margin-left: 2.125rem; font-size: 2.025rem; line-height: 1; }
 .hero-heading { position: relative; margin-inline: var(--gutter); }
 #event-title { line-height: .75; text-align: start; }
 #title-lead, #title-name { display: block; overflow-wrap: anywhere; }

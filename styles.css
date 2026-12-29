@@ -201,7 +201,12 @@ button[aria-disabled='true'] { cursor: wait; opacity: .75; }
   width: calc(100% - var(--gutter) * 2);
 }
 
-.countdown-label { color: var(--gold); font-size: clamp(1.7rem, 9.2cqi, 2.25rem); transform: rotate(-12deg); }
+.countdown-label {
+  color: var(--gold);
+  font-size: clamp(1.7rem, 9.2cqi, 2.25rem);
+  filter: url(#gold-crayon);
+  transform: rotate(-12deg);
+}
 .countdown-scribble {
   display: grid;
   place-items: center;
